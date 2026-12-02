@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestra Boda - Flavia &amp; Gamaliel</title>
+    <title>Nuestra Boda - Flavia & Gamaliel</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -21,7 +21,6 @@
             padding: 0;
         }
 
-        /* FONDO DE MESA CON DECORACIONES (mesa.jpg) */
         body {
             background-color: #DFD5C7;
             background-image: url('mesa.jpg');
@@ -38,7 +37,6 @@
             overflow-x: hidden;
         }
 
-        /* TARJETA DE PAPEL APOYADA SOBRE LA MESA */
         .card-wrapper {
             width: 100%;
             max-width: 385px;
@@ -55,6 +53,37 @@
             box-shadow: 0 22px 45px rgba(35, 25, 15, 0.32), 0 2px 8px rgba(0,0,0,0.12);
             border-radius: 3px;
             scroll-behavior: smooth;
+        }
+
+        /* BOTÓN FLOTANTE DE MÚSICA */
+        .music-btn {
+            position: sticky;
+            top: 14px;
+            left: calc(100% - 52px);
+            z-index: 900;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(29, 53, 94, 0.25);
+            color: var(--azul);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            transition: transform 0.2s ease, background 0.2s ease;
+            margin-bottom: -38px;
+        }
+        .music-btn:hover {
+            transform: scale(1.06);
+        }
+        .music-btn.playing {
+            animation: spinSlow 6s linear infinite;
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         /* ================= SOBRE INICIAL ================= */
@@ -174,7 +203,6 @@
             margin-bottom: 14px;
         }
 
-        /* PORTADA CON ARCO */
         .arch-frame {
             width: 225px;
             height: 295px;
@@ -226,7 +254,6 @@
             margin-top: 4px;
         }
 
-        /* CINTILLO DE SEDA AZUL CON MOÑO */
         .silk-ribbon-wrap {
             width: 100%;
             height: 36px;
@@ -250,7 +277,6 @@
             filter: drop-shadow(0 3px 5px rgba(0,0,0,0.22));
         }
 
-        /* CARTA EDITORIAL */
         .editorial-heading {
             font-family: 'Cormorant Garamond', serif;
             font-size: 2rem;
@@ -279,7 +305,6 @@
             color: var(--azul);
         }
 
-        /* LAPICERA ESTILOGRÁFICA EN DIAGONAL (Como el segundo 0:08 del video) */
         .fountain-pen-divider {
             width: 100%;
             height: 46px;
@@ -296,7 +321,6 @@
             filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
         }
 
-        /* BLOQUE FECHA GRANDE + CALENDARIO */
         .big-date-bg {
             font-family: 'Cormorant Garamond', serif;
             font-size: 5rem;
@@ -356,7 +380,6 @@
             font-weight: 600;
         }
 
-        /* CUENTA REGRESIVA */
         .countdown-row {
             display: flex;
             justify-content: center;
@@ -378,7 +401,6 @@
             color: var(--plateado);
         }
 
-        /* ITINERARIO */
         .timeline-list {
             text-align: left;
             max-width: 295px;
@@ -409,7 +431,6 @@
             color: #666;
         }
 
-        /* FOTO DEL SALÓN ENMARCADA */
         .venue-photo-frame {
             width: 245px;
             height: 270px;
@@ -426,7 +447,6 @@
             display: block;
         }
 
-        /* VESTIMENTA (vestimenta.jpg) */
         .dress-illustration-box {
             width: 100%;
             max-width: 295px;
@@ -472,7 +492,6 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.16);
         }
 
-        /* BOTONES */
         .btn-azul {
             display: inline-flex;
             align-items: center;
@@ -510,7 +529,6 @@
             margin-top: 14px;
         }
 
-        /* SOBRE DE REGALOS */
         .gift-envelope-graphic {
             width: 160px;
             height: 102px;
@@ -554,7 +572,6 @@
             border: 1px dashed var(--plateado);
         }
 
-        /* FORMULARIO ESTILO CARTA (Como los segundos 0:19 - 0:20 del video) */
         .rsvp-card {
             background: #FFF;
             border: 1px solid rgba(138, 147, 158, 0.28);
@@ -606,7 +623,6 @@
             font-weight: 500;
         }
 
-        /* CIERRE FOTOGRÁFICO A SANGRE COMPLETA */
         .closing-banner {
             width: 100%;
             height: 410px;
@@ -661,7 +677,19 @@
 </head>
 <body>
 
+    <!-- ARCHIVO DE AUDIO DE FONDO -->
+    <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+
     <div class="card-wrapper">
+
+        <!-- BOTÓN FLOTANTE DE MÚSICA (Play / Pausa) -->
+        <button type="button" class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="Controlar música" title="Música">
+            <svg id="musicIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+        </button>
 
         <!-- 1. SOBRE INTERACTIVO -->
         <div class="envelope-overlay" id="envelope" onclick="abrirSobre()">
@@ -706,7 +734,7 @@
                     <span style="margin-top:6px;">Guardá una foto vertical como <b>pareja.jpg</b></span>
                 </div>
             </div>
-            <h1 class="names-script">Flavia &amp; Gamaliel</h1>
+            <h1 class="names-script">Flavia & Gamaliel</h1>
             <div class="date-sub">09 · Abril · 2027</div>
         </section>
 
@@ -807,7 +835,6 @@
                 </p>
             </div>
 
-            <!-- CUENTA REGRESIVA + BOTÓN AGENDAR -->
             <div style="margin-top: 24px;">
                 <div class="kicker" style="margin-bottom: 6px;">Cada vez falta menos</div>
                 <div class="countdown-row">
@@ -858,9 +885,9 @@
             </div>
         </section>
 
-        <!-- 6. UBICACIÓN CON FOTO ENMARCADA -->
+        <!-- 6. UBICACIÓN -->
         <section class="section-block">
-            <div class="kicker">Ceremonia &amp; Recepción</div>
+            <div class="kicker">Ceremonia & Recepción</div>
             <h2 class="editorial-heading" style="font-size: 1.8rem;">Lugar del Evento</h2>
             
             <div class="venue-photo-frame">
@@ -882,7 +909,7 @@
             </a>
         </section>
 
-        <!-- 7. CÓDIGO DE VESTIMENTA CON ILUSTRACIÓN (vestimenta.jpg) -->
+        <!-- 7. CÓDIGO DE VESTIMENTA -->
         <section class="section-block">
             <div class="kicker">Código de vestimenta</div>
             <h2 class="editorial-heading">Formal<br><span>elegante</span></h2>
@@ -919,7 +946,7 @@
             </p>
         </section>
 
-        <!-- 8. REGALOS CON SOBRE -->
+        <!-- 8. REGALOS -->
         <section class="section-block">
             <div class="kicker">Regalos</div>
             <h2 class="editorial-heading">Tu presencia es<br><span>nuestro regalo</span></h2>
@@ -936,7 +963,7 @@
             </div>
         </section>
 
-        <!-- 9. CONFIRMACIÓN (RSVP) -->
+        <!-- 9. CONFIRMACIÓN -->
         <section class="section-block">
             <div class="kicker">Confirmación</div>
             <h2 class="editorial-heading">Una carta<br><span>de vuelta</span></h2>
@@ -990,13 +1017,13 @@
             </div>
         </section>
 
-        <!-- 10. CIERRE FOTOGRÁFICO A SANGRE COMPLETA -->
+        <!-- 10. CIERRE -->
         <footer class="closing-banner">
             <img src="cierre.jpg" alt="Flavia y Gamaliel" onerror="this.style.display='none';">
             <div class="closing-text">
                 <p>Las mejores historias se celebran juntos.</p>
                 <h2>Te esperamos</h2>
-                <small>Flavia &amp; Gamaliel · 09.04.2027</small>
+                <small>Flavia & Gamaliel · 09.04.2027</small>
             </div>
         </footer>
 
@@ -1004,14 +1031,42 @@
 
     <script>
         const envelope = document.getElementById('envelope');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
         let estadoAsistencia = 'Sí, allí estaré';
 
+        // Al abrir el sobre arranca la música automáticamente
         function abrirSobre() {
             envelope.classList.add('opened');
+            bgMusic.volume = 0.75;
+            bgMusic.play().then(() => {
+                musicBtn.classList.add('playing');
+            }).catch(() => {
+                // Si el navegador requiere un segundo toque, el botón flotante queda listo
+            });
+
             setTimeout(() => {
                 envelope.style.display = 'none';
             }, 1300);
         }
+
+        // Botón flotante para pausar o reanudar la canción
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.classList.add('playing');
+            } else {
+                bgMusic.pause();
+                musicBtn.classList.remove('playing');
+            }
+        }
+
+        // También intenta iniciar si el navegador permitió autoplay al cargar
+        window.addEventListener('load', () => {
+            bgMusic.play().then(() => {
+                musicBtn.classList.add('playing');
+            }).catch(() => {});
+        });
 
         function setAsistencia(valor, elemento) {
             estadoAsistencia = valor;
