@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestra Boda - Flavia &amp; Gamaliel</title>
+    <title>Nuestra Boda - Flavia & Gamaliel</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -153,50 +153,30 @@
         .flap.left .branch-svg { left: 2px; }
         .flap.right .branch-svg { right: 2px; transform: translateY(-50%) scaleX(-1); }
 
-        /* SELLO LACRADO PLATEADO 100% CSS (SIEMPRE VISIBLE Y CLICKEABLE) */
-        .wax-seal {
+        /* SELLO DE LACRE PLATEADO EN SVG (SIN INICIALES, RELIEVE REALISTA) */
+        .wax-seal-wrap {
             position: relative;
-            z-index: 10;
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 32% 30%, #F4F7FA 0%, #BCC4CE 45%, #7E8896 82%, #5D6673 100%);
-            border: 6px solid #D8DFE7;
-            box-shadow: 
-                0 14px 28px rgba(0, 0, 0, 0.55),
-                inset 0 3px 8px rgba(255, 255, 255, 0.85),
-                inset 0 -4px 10px rgba(35, 42, 52, 0.45);
-            transition: transform 0.5s ease, opacity 0.5s ease;
+            z-index: 20;
+            width: 150px;
+            height: 150px;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.6));
         }
-        .wax-seal::before {
-            content: '';
-            position: absolute;
-            inset: 12px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(255, 255, 255, 0.6);
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+        .envelope-overlay:hover .wax-seal-wrap {
+            transform: scale(1.06);
         }
-        .wax-seal::after {
-            content: '';
-            position: absolute;
-            inset: 20px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 40% 38%, rgba(255, 255, 255, 0.25), rgba(45, 55, 70, 0.16));
-            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.22);
-        }
-        .envelope-overlay:hover .wax-seal { transform: scale(1.06); }
-        .envelope-overlay.opened .wax-seal {
-            transform: scale(0.3) rotate(120deg);
+        .envelope-overlay.opened .wax-seal-wrap {
+            transform: scale(0.25) rotate(120deg);
             opacity: 0;
         }
 
         .tap-prompt {
             position: absolute;
             bottom: 16%;
-            z-index: 10;
+            z-index: 20;
             color: var(--plateado-claro);
             font-family: 'Cormorant Garamond', serif;
             font-size: 0.85rem;
@@ -747,7 +727,7 @@
         </button>
 
         <!-- 1. SOBRE INTERACTIVO -->
-        <div class="envelope-overlay" id="envelope" role="button" tabindex="0" aria-label="Toca el sello para abrir">
+        <div class="envelope-overlay" id="envelope" onclick="abrirSobre()">
             <div class="flap left">
                 <svg class="branch-svg" viewBox="0 0 140 260" fill="none" stroke="#DCE1E7" stroke-width="1.2">
                     <path d="M18,235 Q45,160 35,90 T65,25" />
@@ -760,7 +740,38 @@
                 </svg>
             </div>
 
-            <div class="wax-seal"></div>
+            <!-- SELLO DE LACRE PLATEADO EN SVG PURO (SIN INICIALES) -->
+            <div class="wax-seal-wrap">
+                <svg width="150" height="150" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="waxOuter" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#F7F9FC"/>
+                            <stop offset="35%" stop-color="#CBD2DC"/>
+                            <stop offset="75%" stop-color="#8C95A2"/>
+                            <stop offset="100%" stop-color="#5D6673"/>
+                        </radialGradient>
+                        <radialGradient id="waxInner" cx="65%" cy="70%" r="70%">
+                            <stop offset="0%" stop-color="#E8EDF3"/>
+                            <stop offset="55%" stop-color="#A6B0BD"/>
+                            <stop offset="100%" stop-color="#6B7482"/>
+                        </radialGradient>
+                        <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                            <stop offset="50%" stop-color="#B0B9C6" stop-opacity="0.3"/>
+                            <stop offset="100%" stop-color="#3E4652" stop-opacity="0.7"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Forma orgánica irregular de cera derretida -->
+                    <path d="M100,12 C122,11 143,19 159,34 C176,49 187,70 188,93 C189,117 180,141 163,158 C146,176 123,187 99,187 C75,187 51,177 35,160 C18,143 10,119 12,95 C14,71 24,49 41,33 C57,18 78,13 100,12 Z" fill="url(#waxOuter)" stroke="url(#rimHighlight)" stroke-width="3"/>
+                    <!-- Reborde grueso exterior de lacre -->
+                    <circle cx="100" cy="100" r="74" fill="none" stroke="url(#rimHighlight)" stroke-width="6"/>
+                    <!-- Centro hundido del sello -->
+                    <circle cx="100" cy="100" r="64" fill="url(#waxInner)" stroke="#68717E" stroke-width="2"/>
+                    <!-- Anillo ornamental fino grabado -->
+                    <circle cx="100" cy="100" r="54" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <circle cx="100" cy="100" r="48" fill="none" stroke="#5B6470" stroke-opacity="0.45" stroke-width="1"/>
+                </svg>
+            </div>
 
             <div class="flap right">
                 <svg class="branch-svg" viewBox="0 0 140 260" fill="none" stroke="#DCE1E7" stroke-width="1.2">
@@ -925,7 +936,7 @@
 
         <!-- 5. UBICACIÓN -->
         <section class="section-block">
-            <div class="kicker">Lugar &amp; Horario</div>
+            <div class="kicker">Lugar & Horario</div>
             <h2 class="editorial-heading" style="font-size: 1.85rem;">Dónde<br><span>celebraremos</span></h2>
 
             <div class="location-note-card">
@@ -1049,7 +1060,7 @@
             <div class="closing-text">
                 <p>Las mejores historias se celebran juntos.</p>
                 <h2>Te esperamos</h2>
-                <small>Flavia &amp; Gamaliel · 09.04.2027</small>
+                <small>Flavia & Gamaliel · 09.04.2027</small>
             </div>
         </footer>
 
@@ -1091,14 +1102,6 @@
             setTimeout(() => {
                 envelope.style.display = 'none';
             }, 1300);
-        }
-
-        if (envelope) {
-            envelope.addEventListener('click', abrirSobre);
-            envelope.addEventListener('touchend', function(e) {
-                e.preventDefault();
-                abrirSobre();
-            }, { passive: false });
         }
 
         function toggleMusic() {
