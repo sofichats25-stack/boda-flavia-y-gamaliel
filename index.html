@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestra Boda - Flavia y Gamaliel</title>
+    <title>Nuestra Boda - Flavia & Gamaliel</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -275,26 +275,29 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
         }
 
-        /* NUEVA TIPOGRAFÍA EDITORIAL CINZEL PARA LOS NOMBRES */
+        /* TÍTULO APILADO Y SIMÉTRICO (FLAVIA / y / GAMALIEL) */
         .hero-names {
             font-family: 'Cinzel', serif;
-            font-size: 1.75rem;
-            letter-spacing: 3px;
+            font-size: 1.85rem;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
             color: #FFFFFF;
-            line-height: 1.3;
+            line-height: 1.1;
             font-weight: 500;
             text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .hero-names .amp {
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
-            font-size: 2rem;
+            font-size: 1.55rem;
             font-weight: 400;
-            text-transform: none;
+            text-transform: lowercase;
             letter-spacing: 0;
-            margin: 0 4px;
+            margin: 2px 0 4px 0;
             color: #DCE4EE;
         }
 
@@ -303,7 +306,7 @@
             font-size: 1.05rem;
             letter-spacing: 4px;
             color: #E6ECF4;
-            margin-top: 8px;
+            margin-top: 10px;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
         }
 
@@ -800,7 +803,11 @@
                 <div class="hero-kicker">Nos Casamos</div>
             </div>
             <div class="hero-bottom">
-                <h1 class="hero-names">Flavia <span class="amp">&</span> Gamaliel</h1>
+                <h1 class="hero-names">
+                    <span>Flavia</span>
+                    <span class="amp">y</span>
+                    <span>Gamaliel</span>
+                </h1>
                 <div class="hero-date">09 · Abril · 2027</div>
             </div>
         </header>
@@ -1035,133 +1042,3 @@
                         <div class="attend-option active" id="optSi" onclick="setAsistencia('Sí, allí estaré', this)">✓ Sí, allí estaré</div>
                         <div class="attend-option" id="optNo" onclick="setAsistencia('No podré ir', this)">✕ No podré ir</div>
                     </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Menú / Restricción alimentaria</label>
-                    <select id="menu">
-                        <option value="Tradicional">Tradicional</option>
-                        <option value="Vegetariano">Vegetariano</option>
-                        <option value="Celíaco / Sin TACC">Celíaco / Sin TACC</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Unas palabras para los novios</label>
-                    <textarea id="mensajeExtra" rows="2" placeholder="Les deseo..."></textarea>
-                </div>
-
-                <button type="button" class="btn-azul" style="width: 100%;" onclick="sendRSVP()">Confirmar asistencia</button>
-            </div>
-        </section>
-
-        <!-- 9. CIERRE (FOTO 4 - HORIZONTAL) -->
-        <footer class="closing-banner">
-            <img src="preboda4.jpeg" data-base="preboda4" alt="Flavia y Gamaliel - Foto 4" onerror="cargarAlternativa(this, true)">
-            <div class="closing-text">
-                <p>Las mejores historias se celebran juntos.</p>
-                <h2>Te esperamos</h2>
-                <small>Flavia & Gamaliel · 09.04.2027</small>
-            </div>
-        </footer>
-
-    </div>
-
-    <script>
-        function cargarAlternativa(img, sinPlaceholder) {
-            const base = img.getAttribute('data-base');
-            const intento = parseInt(img.getAttribute('data-intento') || '0', 10);
-            const extensiones = ['.jpg', '.png', '.JPEG', '.JPG', '.PNG'];
-
-            if (intento < extensiones.length) {
-                img.setAttribute('data-intento', intento + 1);
-                img.src = base + extensiones[intento];
-            } else {
-                img.style.display = 'none';
-                if (!sinPlaceholder && img.nextElementSibling) {
-                    img.nextElementSibling.style.display = 'flex';
-                }
-            }
-        }
-
-        const envelope = document.getElementById('envelope');
-        const bgMusic = document.getElementById('bgMusic');
-        const musicBtn = document.getElementById('musicBtn');
-        let estadoAsistencia = 'Sí, allí estaré';
-
-        function abrirSobre() {
-            if (!envelope) return;
-            envelope.classList.add('opened');
-            if (bgMusic) {
-                bgMusic.volume = 0.75;
-                bgMusic.play().then(() => {
-                    if (musicBtn) musicBtn.classList.add('playing');
-                }).catch(() => {});
-            }
-            setTimeout(() => {
-                envelope.style.display = 'none';
-            }, 1300);
-        }
-
-        function toggleMusic() {
-            if (!bgMusic) return;
-            if (bgMusic.paused) {
-                bgMusic.play();
-                musicBtn.classList.add('playing');
-            } else {
-                bgMusic.pause();
-                musicBtn.classList.remove('playing');
-            }
-        }
-
-        function setAsistencia(valor, elemento) {
-            estadoAsistencia = valor;
-            document.querySelectorAll('.attend-option').forEach(el => el.classList.remove('active'));
-            elemento.classList.add('active');
-        }
-
-        function toggleBank() {
-            document.getElementById('bankBox').classList.toggle('open');
-        }
-
-        function copyAlias() {
-            const alias = document.getElementById('aliasVal').innerText;
-            navigator.clipboard.writeText(alias).then(() => {
-                alert('Alias copiado: ' + alias);
-            });
-        }
-
-        const weddingDate = new Date("April 9, 2027 21:00:00").getTime();
-        setInterval(function() {
-            const now = new Date().getTime();
-            const distance = weddingDate - now;
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-        }, 1000);
-
-        function sendRSVP() {
-            const nombre = document.getElementById('nombre').value.trim();
-            const menu = document.getElementById('menu').value;
-            const extra = document.getElementById('mensajeExtra').value.trim();
-
-            if (!nombre) {
-                alert("Por favor, escribí tu nombre y apellido.");
-                return;
-            }
-
-            const nroTelefono = "5492644361498";
-            const texto = `¡Hola! Envío mi carta de vuelta para la boda de Flavia & Gamaliel:\n\n• *Nombre:* ${nombre}\n• *Asistencia:* ${estadoAsistencia}\n• *Menú:* ${menu}\n• *Mensaje:* ${extra || "—"}`;
-
-            window.open(`https://api.whatsapp.com/send?phone=${nroTelefono}&text=${encodeURIComponent(texto)}`, '_blank');
-        }
-    </script>
-</body>
-</html>
