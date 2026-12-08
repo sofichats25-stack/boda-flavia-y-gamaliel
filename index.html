@@ -736,4 +736,403 @@
                     <path d="M37,135 C15,125 10,108 24,104 C34,112 37,125 37,135 Z" fill="rgba(220,225,231,0.22)"/>
                     <path d="M40,108 C62,102 72,85 58,79 C47,87 41,99 40,108 Z" fill="rgba(220,225,231,0.22)"/>
                     <path d="M47,78 C28,68 25,50 38,46 C46,55 47,68 47,78 Z" fill="rgba(220,225,231,0.22)"/>
-                    <path d="M55,52 C74,
+                    <path d="M55,52 C74,46 82,30 69,24 C60,32 56,43 55,52 Z" fill="rgba(220,225,231,0.22)"/>
+                </svg>
+            </div>
+
+            <!-- ÚNICAMENTE sello.png COMO DISPARADOR DE APERTURA -->
+            <img src="sello.png" alt="Sello lacrado" class="seal-img-btn" onclick="abrirSobre()">
+
+            <div class="flap right">
+                <svg class="branch-svg" viewBox="0 0 140 260" fill="none" stroke="#DCE1E7" stroke-width="1.2">
+                    <path d="M18,235 Q45,160 35,90 T65,25" />
+                    <path d="M36,190 C18,180 12,165 25,160 C34,168 36,180 36,190 Z" fill="rgba(220,225,231,0.22)"/>
+                    <path d="M38,165 C58,158 68,142 54,136 C44,144 39,156 38,165 Z" fill="rgba(220,225,231,0.22)"/>
+                    <path d="M37,135 C15,125 10,108 24,104 C34,112 37,125 37,135 Z" fill="rgba(220,225,231,0.22)"/>
+                    <path d="M40,108 C62,102 72,85 58,79 C47,87 41,99 40,108 Z" fill="rgba(220,225,231,0.22)"/>
+                    <path d="M47,78 C28,68 25,50 38,46 C46,55 47,68 47,78 Z" fill="rgba(220,225,231,0.22)"/>
+                    <path d="M55,52 C74,46 82,30 69,24 C60,32 56,43 55,52 Z" fill="rgba(220,225,231,0.22)"/>
+                </svg>
+            </div>
+
+            <div class="tap-prompt">Toca el sello para abrir</div>
+        </div>
+
+        <!-- 2. PORTADA SIN MARCO (FOTO 1 COMO FONDO COMPLETO) -->
+        <header class="hero-cover">
+            <img src="preboda1.jpeg" data-base="preboda1" alt="Flavia y Gamaliel" onerror="cargarAlternativa(this, true)">
+            <div class="hero-top">
+                <div class="hero-kicker">Nos Casamos</div>
+            </div>
+            <div class="hero-bottom">
+                <h1 class="hero-names">
+                    <span>Flavia</span>
+                    <span class="amp">y</span>
+                    <span>Gamaliel</span>
+                </h1>
+                <div class="hero-date">09 · Abril · 2027</div>
+            </div>
+        </header>
+
+        <!-- CINTILLO DE SEDA CON MOÑO -->
+        <div class="silk-ribbon-wrap">
+            <div class="silk-ribbon-band"></div>
+            <svg class="silk-bow" viewBox="0 0 80 46">
+                <path d="M40,23 C25,8 6,10 10,23 C14,36 28,32 40,23 Z" fill="#2A4B82"/>
+                <path d="M40,23 C55,8 74,10 70,23 C66,36 52,32 40,23 Z" fill="#2A4B82"/>
+                <path d="M36,25 L22,44 L30,44 L40,27 Z" fill="#1D355E"/>
+                <path d="M44,25 L58,44 L50,44 L40,27 Z" fill="#1D355E"/>
+                <rect x="35" y="17" width="10" height="12" rx="3" fill="#172B4D"/>
+            </svg>
+        </div>
+
+        <!-- 3. CARTA EDITORIAL + FOTO 2 (HORIZONTAL) -->
+        <section class="section-block" style="padding-bottom: 18px;">
+            <div class="kicker">N° 01</div>
+            <h2 class="editorial-heading">Y ahora,<br><span>para siempre.</span></h2>
+            <p class="letter-text">
+                Hay momentos en la vida que cobran verdadero sentido cuando se comparten. Con mucha alegría queremos invitarlos a celebrar nuestro matrimonio rodeados de quienes más queremos.<br><br>
+                Nos hace muy felices que estén.
+            </p>
+            <div class="signature-script">Flavia y Gamaliel</div>
+
+            <!-- FOTO 2 - HORIZONTAL -->
+            <div class="photo-frame-horizontal">
+                <img src="preboda2.jpeg" data-base="preboda2" alt="Flavia y Gamaliel - Foto 2" onerror="cargarAlternativa(this)">
+                <div class="photo-fallback" style="display:none;">
+                    <strong>Foto 2 (Horizontal)</strong>
+                    <span style="margin-top:6px;">Guardala como <b>preboda2.jpeg</b></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAPICERA ESTILOGRÁFICA EN DIAGONAL -->
+        <div class="fountain-pen-divider">
+            <svg class="fountain-pen-svg" viewBox="0 0 220 40">
+                <polygon points="10,20 34,14 34,26" fill="#C8CFD8"/>
+                <line x1="10" y1="20" x2="26" y2="20" stroke="#5C6470" stroke-width="1"/>
+                <rect x="34" y="13" width="10" height="14" fill="#9AA2AE"/>
+                <rect x="44" y="12" width="165" height="16" rx="8" fill="#1D355E"/>
+                <rect x="115" y="11" width="6" height="18" fill="#C8CFD8"/>
+            </svg>
+        </div>
+
+        <!-- 4. FECHA, CALENDARIO + FOTO 3 (HORIZONTAL) -->
+        <section class="section-block" style="padding-top: 10px;">
+            <div class="kicker">Guardá la fecha</div>
+            <div class="big-date-bg">09</div>
+            <div style="font-family: 'Pinyon Script', cursive; font-size: 2.2rem; color: var(--azul); margin-top: -26px;">Abril</div>
+            <div style="font-size: 0.7rem; letter-spacing: 3px; color: var(--plateado); margin-bottom: 8px;">2027</div>
+            <h3 class="editorial-heading" style="font-size: 1.55rem;">Hay un día que ya es nuestro.</h3>
+
+            <div class="calendar-box">
+                <div class="cal-header">
+                    <span>Abril</span>
+                    <span style="color: var(--plateado); font-size: 0.95rem;">2027</span>
+                </div>
+                <div class="cal-grid">
+                    <div class="cal-day-name">D</div>
+                    <div class="cal-day-name">L</div>
+                    <div class="cal-day-name">M</div>
+                    <div class="cal-day-name">M</div>
+                    <div class="cal-day-name">J</div>
+                    <div class="cal-day-name">V</div>
+                    <div class="cal-day-name">S</div>
+
+                    <div></div><div></div><div></div><div></div>
+                    <div class="cal-day">1</div>
+                    <div class="cal-day">2</div>
+                    <div class="cal-day">3</div>
+
+                    <div class="cal-day">4</div>
+                    <div class="cal-day">5</div>
+                    <div class="cal-day">6</div>
+                    <div class="cal-day">7</div>
+                    <div class="cal-day">8</div>
+                    <div class="cal-day event">9</div>
+                    <div class="cal-day">10</div>
+
+                    <div class="cal-day">11</div>
+                    <div class="cal-day">12</div>
+                    <div class="cal-day">13</div>
+                    <div class="cal-day">14</div>
+                    <div class="cal-day">15</div>
+                    <div class="cal-day">16</div>
+                    <div class="cal-day">17</div>
+
+                    <div class="cal-day">18</div>
+                    <div class="cal-day">19</div>
+                    <div class="cal-day">20</div>
+                    <div class="cal-day">21</div>
+                    <div class="cal-day">22</div>
+                    <div class="cal-day">23</div>
+                    <div class="cal-day">24</div>
+
+                    <div class="cal-day">25</div>
+                    <div class="cal-day">26</div>
+                    <div class="cal-day">27</div>
+                    <div class="cal-day">28</div>
+                    <div class="cal-day">29</div>
+                    <div class="cal-day">30</div>
+                </div>
+                <p style="font-family: 'Cormorant Garamond', serif; font-style: italic; color: #666; margin-top: 12px; font-size: 0.9rem;">
+                    Viernes · 21:00 horas
+                </p>
+            </div>
+
+            <!-- FOTO 3 - HORIZONTAL -->
+            <div class="photo-frame-horizontal">
+                <img src="preboda3.jpeg" data-base="preboda3" alt="Flavia y Gamaliel - Foto 3" onerror="cargarAlternativa(this)">
+                <div class="photo-fallback" style="display:none;">
+                    <strong>Foto 3 (Horizontal)</strong>
+                    <span style="margin-top:6px;">Guardala como <b>preboda3.jpeg</b></span>
+                </div>
+            </div>
+
+            <!-- CUENTA REGRESIVA -->
+            <div style="margin-top: 24px;">
+                <div class="kicker" style="margin-bottom: 6px;">Cada vez falta menos</div>
+                <div class="countdown-row">
+                    <div class="cd-item"><span class="cd-num" id="days">00</span><span class="cd-lbl">Días</span></div>
+                    <div class="cd-item"><span class="cd-num" id="hours">00</span><span class="cd-lbl">Horas</span></div>
+                    <div class="cd-item"><span class="cd-num" id="minutes">00</span><span class="cd-lbl">Min</span></div>
+                    <div class="cd-item"><span class="cd-num" id="seconds">00</span><span class="cd-lbl">Seg</span></div>
+                </div>
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Flavia+%26+Gamaliel&dates=20270410T000000Z/20270410T070000Z&location=San+Juan,+Argentina" target="_blank" rel="noopener" class="btn-outline" style="text-decoration:none;">
+                    📅 Agendar la fecha
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. UBICACIÓN -->
+        <section class="section-block">
+            <div class="kicker">Lugar & Horario</div>
+            <h2 class="editorial-heading" style="font-size: 1.85rem;">Dónde<br><span>celebraremos</span></h2>
+
+            <div class="location-note-card">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1D355E" stroke-width="1.4" style="margin-bottom: 10px;">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+                    <circle cx="12" cy="11" r="2.2"/>
+                </svg>
+                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--azul); margin-bottom: 8px;">
+                    Viernes 09 de Abril · 21:00 hs
+                </div>
+                <p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; line-height: 1.55; color: #555;">
+                    Te compartiremos la ubicación exacta una vez que confirmes tu asistencia o más cerca de la fecha.
+                </p>
+                <div style="font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--plateado); margin-top: 12px;">
+                    San Juan · Argentina
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CÓDIGO DE VESTIMENTA -->
+        <section class="section-block">
+            <div class="kicker">Código de vestimenta</div>
+            <h2 class="editorial-heading">Formal<br><span>elegante</span></h2>
+
+            <div class="dress-illustration-box">
+                <img src="vestimenta.jpeg" data-base="vestimenta" alt="Traje y Vestido" onerror="cargarAlternativa(this)">
+                <div class="photo-fallback" style="height: 180px; display:none;">
+                    <strong>Ilustración de Vestimenta</strong>
+                    <span style="margin-top:6px;">Guardala como <b>vestimenta.jpeg</b></span>
+                </div>
+            </div>
+
+            <div class="dress-labels">
+                <div>
+                    <div style="font-family: 'Pinyon Script', cursive; font-size: 1.55rem; color: var(--azul);">Ellos</div>
+                    <div style="font-size: 0.6rem; letter-spacing: 1.2px; color: var(--plateado); text-transform: uppercase;">Traje oscuro o smoking</div>
+                </div>
+                <div>
+                    <div style="font-family: 'Pinyon Script', cursive; font-size: 1.55rem; color: var(--azul);">Ellas</div>
+                    <div style="font-size: 0.6rem; letter-spacing: 1.2px; color: var(--plateado); text-transform: uppercase;">Vestido largo de noche</div>
+                </div>
+            </div>
+
+            <div class="kicker" style="margin-top: 22px; margin-bottom: 4px;">Tonos que nos encantarían</div>
+            <div class="palette-dots">
+                <div class="dot-item"><span class="dot-circle" style="background:#1D355E;"></span>Azul</div>
+                <div class="dot-item"><span class="dot-circle" style="background:#9EA6B0;"></span>Plata</div>
+                <div class="dot-item"><span class="dot-circle" style="background:#D9CFC1;"></span>Arena</div>
+                <div class="dot-item"><span class="dot-circle" style="background:#5C82B8;"></span>Celeste</div>
+            </div>
+
+            <p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.92rem; color: #666; margin-top: 16px;">
+                Traé ligereza y zapatos con ganas de bailar.<br>El blanco se lo dejamos a la novia.
+            </p>
+        </section>
+
+        <!-- 7. REGALOS -->
+        <section class="section-block">
+            <div class="kicker">Regalos</div>
+            <h2 class="editorial-heading">Tu presencia es<br><span>nuestro regalo</span></h2>
+            <p class="letter-text" style="font-size: 0.98rem;">
+                Si deseás tener un detalle con nosotros, aquí tenés nuestra cuenta.
+            </p>
+
+            <div class="gift-envelope-graphic"></div>
+
+            <button type="button" class="btn-outline" onclick="toggleBank()">Ver datos de la cuenta</button>
+            <div class="bank-box" id="bankBox">
+                <p style="font-size: 0.88rem; color: var(--azul);"><strong>Alias:</strong> <span id="aliasVal">flama1234</span></p>
+                <button type="button" class="btn-azul" style="padding: 7px 14px; font-size: 0.65rem; margin-top: 10px;" onclick="copyAlias()">Copiar Alias</button>
+            </div>
+        </section>
+
+        <!-- 8. CONFIRMACIÓN -->
+        <section class="section-block">
+            <div class="kicker">Confirmación</div>
+            <h2 class="editorial-heading">Una carta<br><span>de vuelta</span></h2>
+            <p class="letter-text" style="font-size: 0.95rem;">
+                Hay un lugar en nuestra mesa que solo vos podés ocupar. Tenés tiempo de confirmar hasta el <strong>20 de febrero de 2027</strong>.
+            </p>
+
+            <div class="rsvp-card">
+                <div style="font-family: 'Pinyon Script', cursive; font-size: 1.65rem; color: var(--plateado); margin-bottom: 12px;">
+                    Queridos Flavia y Gamaliel:
+                </div>
+
+                <div class="form-group">
+                    <label>Tu nombre</label>
+                    <input type="text" id="nombre" placeholder="Nombre y apellido">
+                </div>
+
+                <div class="form-group">
+                    <label>¿Nos acompañás?</label>
+                    <div class="attend-toggle">
+                        <div class="attend-option active" id="optSi" onclick="setAsistencia('Sí, allí estaré', this)">✓ Sí, allí estaré</div>
+                        <div class="attend-option" id="optNo" onclick="setAsistencia('No podré ir', this)">✕ No podré ir</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Menú / Restricción alimentaria</label>
+                    <select id="menu">
+                        <option value="Tradicional">Tradicional</option>
+                        <option value="Vegetariano">Vegetariano</option>
+                        <option value="Celíaco / Sin TACC">Celíaco / Sin TACC</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Unas palabras para los novios</label>
+                    <textarea id="mensajeExtra" rows="2" placeholder="Les deseo..."></textarea>
+                </div>
+
+                <button type="button" class="btn-azul" style="width: 100%;" onclick="sendRSVP()">Confirmar asistencia</button>
+            </div>
+        </section>
+
+        <!-- 9. CIERRE (FOTO 4 - HORIZONTAL) -->
+        <footer class="closing-banner">
+            <img src="preboda4.jpeg" data-base="preboda4" alt="Flavia y Gamaliel - Foto 4" onerror="cargarAlternativa(this, true)">
+            <div class="closing-text">
+                <p>Las mejores historias se celebran juntos.</p>
+                <h2>Te esperamos</h2>
+                <small>Flavia & Gamaliel · 09.04.2027</small>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function cargarAlternativa(img, sinPlaceholder) {
+            const base = img.getAttribute('data-base');
+            const intento = parseInt(img.getAttribute('data-intento') || '0', 10);
+            const extensiones = ['.jpg', '.png', '.JPEG', '.JPG', '.PNG'];
+
+            if (intento < extensiones.length) {
+                img.setAttribute('data-intento', intento + 1);
+                img.src = base + extensiones[intento];
+            } else {
+                img.style.display = 'none';
+                if (!sinPlaceholder && img.nextElementSibling) {
+                    img.nextElementSibling.style.display = 'flex';
+                }
+            }
+        }
+
+        const envelope = document.getElementById('envelope');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let sobreAbierto = false;
+        let estadoAsistencia = 'Sí, allí estaré';
+
+        function abrirSobre() {
+            if (sobreAbierto || !envelope) return;
+            sobreAbierto = true;
+            envelope.classList.add('opened');
+            if (bgMusic) {
+                bgMusic.volume = 0.75;
+                bgMusic.play().then(() => {
+                    if (musicBtn) musicBtn.classList.add('playing');
+                }).catch(() => {});
+            }
+            setTimeout(() => {
+                envelope.style.display = 'none';
+            }, 1300);
+        }
+
+        function toggleMusic() {
+            if (!bgMusic) return;
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.classList.add('playing');
+            } else {
+                bgMusic.pause();
+                musicBtn.classList.remove('playing');
+            }
+        }
+
+        function setAsistencia(valor, elemento) {
+            estadoAsistencia = valor;
+            document.querySelectorAll('.attend-option').forEach(el => el.classList.remove('active'));
+            elemento.classList.add('active');
+        }
+
+        function toggleBank() {
+            document.getElementById('bankBox').classList.toggle('open');
+        }
+
+        function copyAlias() {
+            const alias = document.getElementById('aliasVal').innerText;
+            navigator.clipboard.writeText(alias).then(() => {
+                alert('Alias copiado: ' + alias);
+            });
+        }
+
+        const weddingDate = new Date("April 9, 2027 21:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+
+        function sendRSVP() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const menu = document.getElementById('menu').value;
+            const extra = document.getElementById('mensajeExtra').value.trim();
+
+            if (!nombre) {
+                alert("Por favor, escribí tu nombre y apellido.");
+                return;
+            }
+
+            const nroTelefono = "5492644361498";
+            const texto = `¡Hola! Envío mi carta de vuelta para la boda de Flavia & Gamaliel:\n\n• *Nombre:* ${nombre}\n• *Asistencia:* ${estadoAsistencia}\n• *Menú:* ${menu}\n• *Mensaje:* ${extra || "—"}`;
+
+            window.open(`https://api.whatsapp.com/send?phone=${nroTelefono}&text=${encodeURIComponent(texto)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
