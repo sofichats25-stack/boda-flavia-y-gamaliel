@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestra Boda - Flavia &amp; Gamaliel</title>
+    <title>Nuestra Boda - Flavia & Gamaliel</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -151,40 +151,53 @@
         .flap.left .branch-svg { left: 2px; }
         .flap.right .branch-svg { right: 2px; transform: translateY(-50%) scaleX(-1); }
 
+        /* SELLO LACRADO PLATEADO SIEMPRE VISIBLE */
         .wax-seal-btn {
             position: relative;
             z-index: 2020;
-            width: 150px;
-            height: 150px;
-            background: none;
-            border: none;
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #F1F4F8 0%, #B8C0CA 45%, #7D8794 82%, #5E6773 100%);
+            border: 5px solid #D5DCE4;
+            box-shadow: 
+                0 14px 28px rgba(0, 0, 0, 0.55),
+                inset 0 3px 8px rgba(255, 255, 255, 0.85),
+                inset 0 -4px 10px rgba(35, 42, 52, 0.45);
             cursor: pointer;
             pointer-events: auto;
             transition: transform 0.5s ease, opacity 0.5s ease;
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
         }
-        .wax-seal-btn img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            filter: drop-shadow(0 12px 18px rgba(0,0,0,0.5));
+        .wax-seal-btn::before {
+            content: '';
+            position: absolute;
+            inset: 9px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
             pointer-events: none;
         }
-        .seal-fallback {
-            width: 122px;
-            height: 122px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #E3E7EC, #959EA8 65%, #6D7680);
-            border: 4px solid #C6CDD6;
-            box-shadow: 0 10px 22px rgba(0,0,0,0.45), inset 0 2px 6px rgba(255,255,255,0.6);
-            display: none;
-            align-items: center;
-            justify-content: center;
+        .seal-monogram {
             font-family: 'Pinyon Script', cursive;
-            font-size: 2.1rem;
-            color: #2E3540;
+            font-size: 2.35rem;
+            color: #252E3A;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
+            letter-spacing: 1px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .wax-seal-btn img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            z-index: 2;
             pointer-events: none;
         }
         .wax-seal-btn:hover { transform: scale(1.06); }
@@ -207,6 +220,77 @@
         }
         @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
 
+        /* ================= PORTADA SIN MARCO (FOTO 1 DE FONDO) ================= */
+        .hero-cover {
+            width: 100%;
+            min-height: 540px;
+            position: relative;
+            background-color: #1D355E;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            padding: 48px 24px 36px 24px;
+            overflow: hidden;
+        }
+
+        .hero-cover img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+        }
+
+        .hero-cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(15, 25, 42, 0.62) 0%,
+                rgba(15, 25, 42, 0.12) 45%,
+                rgba(15, 25, 42, 0.72) 100%
+            );
+            z-index: 2;
+        }
+
+        .hero-top, .hero-bottom {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+        }
+
+        .hero-kicker {
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #F4F6F9;
+            font-weight: 600;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-names {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3.15rem;
+            color: #FFFFFF;
+            line-height: 1.12;
+            font-weight: normal;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            letter-spacing: 3.5px;
+            color: #E6ECF4;
+            margin-top: 6px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
         /* ================= CONTENIDO EDITORIAL ================= */
         .section-block {
             padding: 38px 24px;
@@ -221,27 +305,6 @@
             color: var(--plateado);
             font-weight: 600;
             margin-bottom: 14px;
-        }
-
-        /* MARCO ARCO (Vertical - Foto 1) */
-        .arch-frame {
-            width: 225px;
-            height: 295px;
-            margin: 0 auto 20px auto;
-            border-radius: 120px 120px 6px 6px;
-            padding: 7px;
-            background: #FFF;
-            box-shadow: 0 10px 25px rgba(29, 53, 94, 0.1);
-            border: 1px solid rgba(138, 147, 158, 0.25);
-            overflow: hidden;
-        }
-
-        .arch-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 113px 113px 4px 4px;
-            display: block;
         }
 
         /* MARCO HORIZONTAL CON PASPARTÚ (Fotos 2 y 3) */
@@ -279,31 +342,15 @@
             border-radius: inherit;
         }
 
-        .names-script {
-            font-family: 'Pinyon Script', cursive;
-            font-size: 2.95rem;
-            color: var(--azul);
-            line-height: 1.15;
-            margin-top: 6px;
-            font-weight: normal;
-        }
-
-        .date-sub {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 0.98rem;
-            letter-spacing: 3px;
-            color: var(--plateado);
-            margin-top: 4px;
-        }
-
         .silk-ribbon-wrap {
             width: 100%;
             height: 36px;
             position: relative;
-            margin: 6px 0;
+            margin: 0;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: var(--papel);
         }
         .silk-ribbon-band {
             width: 100%;
@@ -712,8 +759,8 @@
             </div>
 
             <button type="button" class="wax-seal-btn" onclick="abrirSobre()" aria-label="Abrir invitación">
-                <img src="sello.jpeg" data-base="sello" alt="Sello F y G" onerror="cargarAlternativa(this)">
-                <div class="seal-fallback">F &amp; G</div>
+                <span class="seal-monogram">F & G</span>
+                <img src="sello.jpeg" data-base="sello" alt="Sello F y G" onerror="cargarAlternativa(this, true)">
             </button>
 
             <div class="flap right">
@@ -731,19 +778,17 @@
             <div class="tap-prompt">Toca el sello para abrir</div>
         </div>
 
-        <!-- 2. PORTADA CON ARCO (FOTO 1 - VERTICAL) -->
-        <section class="section-block" style="padding-bottom: 20px;">
-            <div class="kicker">Nos Casamos</div>
-            <div class="arch-frame">
-                <img src="preboda1.jpeg" data-base="preboda1" alt="Flavia y Gamaliel - Foto 1" onerror="cargarAlternativa(this)">
-                <div class="photo-fallback" style="display:none;">
-                    <strong>Foto 1 (Vertical)</strong>
-                    <span style="margin-top:6px;">Guardala como <b>preboda1.jpeg</b></span>
-                </div>
+        <!-- 2. PORTADA SIN MARCO (FOTO 1 COMO FONDO COMPLETO) -->
+        <header class="hero-cover">
+            <img src="preboda1.jpeg" data-base="preboda1" alt="Flavia y Gamaliel" onerror="cargarAlternativa(this, true)">
+            <div class="hero-top">
+                <div class="hero-kicker">Nos Casamos</div>
             </div>
-            <h1 class="names-script">Flavia &amp; Gamaliel</h1>
-            <div class="date-sub">09 · Abril · 2027</div>
-        </section>
+            <div class="hero-bottom">
+                <h1 class="hero-names">Flavia & Gamaliel</h1>
+                <div class="hero-date">09 · Abril · 2027</div>
+            </div>
+        </header>
 
         <!-- CINTILLO DE SEDA CON MOÑO -->
         <div class="silk-ribbon-wrap">
@@ -877,7 +922,7 @@
 
         <!-- 5. UBICACIÓN -->
         <section class="section-block">
-            <div class="kicker">Lugar &amp; Horario</div>
+            <div class="kicker">Lugar & Horario</div>
             <h2 class="editorial-heading" style="font-size: 1.85rem;">Dónde<br><span>celebraremos</span></h2>
 
             <div class="location-note-card">
@@ -997,18 +1042,18 @@
 
         <!-- 9. CIERRE (FOTO 4 - HORIZONTAL) -->
         <footer class="closing-banner">
-            <img src="preboda4.jpeg" data-base="preboda4" alt="Flavia y Gamaliel - Foto 4" onerror="cargarAlternativa(this)">
+            <img src="preboda4.jpeg" data-base="preboda4" alt="Flavia y Gamaliel - Foto 4" onerror="cargarAlternativa(this, true)">
             <div class="closing-text">
                 <p>Las mejores historias se celebran juntos.</p>
                 <h2>Te esperamos</h2>
-                <small>Flavia &amp; Gamaliel · 09.04.2027</small>
+                <small>Flavia & Gamaliel · 09.04.2027</small>
             </div>
         </footer>
 
     </div>
 
     <script>
-        function cargarAlternativa(img) {
+        function cargarAlternativa(img, sinPlaceholder) {
             const base = img.getAttribute('data-base');
             const intento = parseInt(img.getAttribute('data-intento') || '0', 10);
             const extensiones = ['.jpg', '.png', '.JPEG', '.JPG', '.PNG'];
@@ -1018,7 +1063,7 @@
                 img.src = base + extensiones[intento];
             } else {
                 img.style.display = 'none';
-                if (img.nextElementSibling) {
+                if (!sinPlaceholder && img.nextElementSibling) {
                     img.nextElementSibling.style.display = 'flex';
                 }
             }
