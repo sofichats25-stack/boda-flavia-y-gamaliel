@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestra Boda - Flavia & Gamaliel</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --azul: #1D355E;
@@ -151,12 +151,12 @@
         .flap.left .branch-svg { left: 2px; }
         .flap.right .branch-svg { right: 2px; transform: translateY(-50%) scaleX(-1); }
 
-        /* SELLO LACRADO PLATEADO SIEMPRE VISIBLE */
+        /* SELLO LACRADO PLATEADO PURO (SIN INICIALES) */
         .wax-seal-btn {
             position: relative;
             z-index: 2020;
-            width: 136px;
-            height: 136px;
+            width: 132px;
+            height: 132px;
             border-radius: 50%;
             background: radial-gradient(circle at 32% 30%, #F1F4F8 0%, #B8C0CA 45%, #7D8794 82%, #5E6773 100%);
             border: 5px solid #D5DCE4;
@@ -175,18 +175,20 @@
         .wax-seal-btn::before {
             content: '';
             position: absolute;
-            inset: 9px;
+            inset: 11px;
             border-radius: 50%;
             border: 1.5px solid rgba(255, 255, 255, 0.55);
-            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
             pointer-events: none;
+            z-index: 1;
         }
-        .seal-monogram {
-            font-family: 'Pinyon Script', cursive;
-            font-size: 2.35rem;
-            color: #252E3A;
-            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
-            letter-spacing: 1px;
+        .wax-seal-btn::after {
+            content: '';
+            position: absolute;
+            inset: 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 38%, rgba(255, 255, 255, 0.22), rgba(45, 55, 70, 0.14));
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
             pointer-events: none;
             z-index: 1;
         }
@@ -231,7 +233,7 @@
             justify-content: space-between;
             align-items: center;
             text-align: center;
-            padding: 48px 24px 36px 24px;
+            padding: 48px 20px 38px 20px;
             overflow: hidden;
         }
 
@@ -253,7 +255,7 @@
                 180deg,
                 rgba(15, 25, 42, 0.62) 0%,
                 rgba(15, 25, 42, 0.12) 45%,
-                rgba(15, 25, 42, 0.72) 100%
+                rgba(15, 25, 42, 0.74) 100%
             );
             z-index: 2;
         }
@@ -266,28 +268,42 @@
 
         .hero-kicker {
             font-size: 0.65rem;
-            letter-spacing: 4px;
+            letter-spacing: 4.5px;
             text-transform: uppercase;
             color: #F4F6F9;
-            font-weight: 600;
+            font-weight: 500;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
         }
 
+        /* NUEVA TIPOGRAFÍA EDITORIAL CINZEL PARA LOS NOMBRES */
         .hero-names {
-            font-family: 'Pinyon Script', cursive;
-            font-size: 3.15rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
             color: #FFFFFF;
-            line-height: 1.12;
-            font-weight: normal;
-            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+            line-height: 1.3;
+            font-weight: 500;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-names .amp {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 2rem;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            margin: 0 4px;
+            color: #DCE4EE;
         }
 
         .hero-date {
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.05rem;
-            letter-spacing: 3.5px;
+            letter-spacing: 4px;
             color: #E6ECF4;
-            margin-top: 6px;
+            margin-top: 8px;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
         }
 
@@ -759,8 +775,7 @@
             </div>
 
             <button type="button" class="wax-seal-btn" onclick="abrirSobre()" aria-label="Abrir invitación">
-                <span class="seal-monogram">F & G</span>
-                <img src="sello.jpeg" data-base="sello" alt="Sello F y G" onerror="cargarAlternativa(this, true)">
+                <img src="sello.jpeg" data-base="sello" alt="Sello lacrado" onerror="cargarAlternativa(this, true)">
             </button>
 
             <div class="flap right">
@@ -785,7 +800,7 @@
                 <div class="hero-kicker">Nos Casamos</div>
             </div>
             <div class="hero-bottom">
-                <h1 class="hero-names">Flavia & Gamaliel</h1>
+                <h1 class="hero-names">Flavia <span class="amp">&</span> Gamaliel</h1>
                 <div class="hero-date">09 · Abril · 2027</div>
             </div>
         </header>
